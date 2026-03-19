@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Librería</title>
+
+<style>
+
+body{
+    font-family: Arial;
+    background-color: orange;
+    margin:0;
+}
+
+header{
+    background:white;
+    padding:15px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+h1{
+    margin:0;
+}
+
+.carrito{
+    font-size:22px;
+}
+
+.contenedor{
+    width:800px;
+    margin:auto;
+    background:white;
+    padding:20px;
+    margin-top:20px;
+    border-radius:10px;
+}
+
+input{
+    width:100%;
+    padding:8px;
+    margin:5px 0;
+}
+
+button{
+    padding:10px;
+    background:orange;
+    color:white;
+    border:none;
+    cursor:pointer;
+}
+
+button:hover{
+    background:darkorange;
+}
+
+table{
+    width:100%;
+    margin-top:20px;
+    border-collapse:collapse;
+}
+
+th, td{
+    border:1px solid #ccc;
+    padding:10px;
+    text-align:center;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<h1>Sistema Librería</h1>
+
+<div class="carrito">
+🛒 Carrito: <span id="contador">0</span>
+</div>
+
+</header>
+
+<div class="contenedor">
+
+<h2>Ingresar Libro</h2>
+
+<label>Título</label>
+<input type="text" id="titulo">
+
+<label>Precio</label>
+<input type="number" id="precio">
+
+<button onclick="agregarLibro()">Agregar Libro</button>
+
+<h2>Lista de Libros</h2>
+
+<table>
+
+<thead>
+<tr>
+<th>Título</th>
+<th>Precio</th>
+<th>Acción</th>
+</tr>
+</thead>
+
+<tbody id="tablaLibros">
+</tbody>
+
+</table>
+
+</div>
+
+<script>
+
+let carrito = 0;
+
+function agregarLibro(){
+
+let titulo = document.getElementById("titulo").value;
+let precio = document.getElementById("precio").value;
+
+if(titulo=="" || precio==""){
+alert("Ingrese datos del libro");
+return;
+}
+
+let tabla = document.getElementById("tablaLibros");
+
+let fila = tabla.insertRow();
+
+let celda1 = fila.insertCell(0);
+let celda2 = fila.insertCell(1);
+let celda3 = fila.insertCell(2);
+
+celda1.innerHTML = titulo;
+celda2.innerHTML = "$" + precio;
+
+celda3.innerHTML = "<button onclick='agregarCarrito()'>Agregar al carrito</button>";
+
+document.getElementById("titulo").value="";
+document.getElementById("precio").value="";
+
+}
+
+function agregarCarrito(){
+
+carrito++;
+
+document.getElementById("contador").innerText = carrito;
+
+}
+
+</script>
+
+</body>
+</html>
